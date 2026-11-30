@@ -3,7 +3,7 @@ import earthTextureUrl from "@/assets/earth_texture.png";
 const earthTexture = { url: earthTextureUrl };
 
 const SIZE = 320; // canvas pixels (CSS scales it)
-const ROTATION_SECONDS = 52; // one full 360° turn
+const ROTATION_SECONDS = 38; // এক পূর্ণ ৩৬০° ঘূর্ণনে ঠিক ৩৮ সেকেন্ড
 const TILT = 0.36; // axial tilt toward viewer, radians
 
 /**
