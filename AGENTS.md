@@ -31,7 +31,8 @@ use the editor.
 
 ## Project rules
 - Login page only (ReviewHub Login Lab); it will later be merged into the main ReviewHub site, so keep it self-contained in src/components/login + src/routes/index.tsx.
-- Background artwork (src/assets/scifi_control_room.jpg.asset.json) is never cropped, regenerated or edited; menu, logo, language selector and side displays are part of it, overlaid only by invisible hit areas.
+- Background artwork (src/assets/scifi_control_room.jpg) is never cropped, regenerated or edited; menu, logo, language selector and side displays are part of it, overlaid only by invisible hit areas.
 - Earth is a canvas orthographic sphere sampling src/assets/earth_texture.png (equirectangular), not a CSS-rotated image; positioned over the painted globe at artwork coords centre (383,348) r84.
 - Layout sizes use cqw on .rh-column (reference px / 9.41) so the design scales exactly with width.
 - No backend or real auth yet: buttons show a demo notice, never a fake success.
+- Images are bundled files in src/assets imported via Vite, not .asset.json CDN pointers: the user self-deploys to Cloudflare Workers where /__l5e paths 404.

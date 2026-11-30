@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import scene from "@/assets/scifi_control_room.jpg.asset.json";
+import sceneUrl from "@/assets/scifi_control_room.jpg";
+const scene = { url: sceneUrl };
 import { SceneOverlay } from "@/components/login/SceneOverlay";
 import { LoginCard, type AuthTab } from "@/components/login/LoginCard";
 

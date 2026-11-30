@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
-import earthTexture from "@/assets/earth_texture.png.asset.json";
+import earthTextureUrl from "@/assets/earth_texture.png";
+const earthTexture = { url: earthTextureUrl };
 
 const SIZE = 320; // canvas pixels (CSS scales it)
 const ROTATION_SECONDS = 52; // one full 360° turn
