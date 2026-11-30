@@ -1,23 +1,34 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
+import scene from "@/assets/scifi_control_room.jpg.asset.json";
+import { SceneOverlay } from "@/components/login/SceneOverlay";
+import { LoginCard, type AuthTab } from "@/components/login/LoginCard";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Login — ReviewHub" },
+      { name: "description", content: "Sign in to ReviewHub to review, discover and share the best apps." },
+      { property: "og:title", content: "Login — ReviewHub" },
+      { property: "og:description", content: "Sign in to ReviewHub to review, discover and share the best apps." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "preload", as: "image", href: scene.url }],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const [tab, setTab] = useState<AuthTab>("login");
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="rh-page" style={{ ["--rh-scene" as string]: `url(${scene.url})` }}>
+      <div className="rh-backdrop" aria-hidden="true" />
+      <div className="rh-column">
+        <img className="rh-scene-img" src={scene.url} alt="" width={768} height={1376} fetchPriority="high" decoding="async" />
+        <SceneOverlay onNavigate={setTab} />
+        <LoginCard tab={tab} onTab={setTab} />
+      </div>
+    </main>
   );
 }
